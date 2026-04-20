@@ -1,0 +1,24 @@
+{
+  "name": "close-tab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf dist && node scripts/generate-icons.mjs && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "e2e:install": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers playwright install chromium",
+    "e2e:smoke": "PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npm run build && PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers node scripts/extension-e2e-smoke.mjs",
+    "package:release": "npm run build && node scripts/package-release.mjs",
+    "package:store": "npm run build && node scripts/generate-store-metadata.mjs",
+    "smoke": "node scripts/smoke-check.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run test && npm run build && npm run smoke"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.40",
+    "@types/node": "^25.6.0",
+    "playwright": "^1.59.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4"
+  }
+}

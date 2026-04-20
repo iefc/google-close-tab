@@ -1,0 +1,481 @@
+:root {
+  color-scheme: light;
+  --bg: #eef2f6;
+  --bg-dark: #09111b;
+  --surface: rgba(255, 255, 255, 0.96);
+  --surface-muted: #f6f8fb;
+  --ink: #0f172a;
+  --ink-soft: #5f6b7c;
+  --ink-faint: #8b96a8;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.12);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-strong: #1d4ed8;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+  font-family: "Avenir Next", "SF Pro Display", "IBM Plex Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 22%),
+    linear-gradient(180deg, var(--bg-dark) 0 138px, var(--bg) 138px 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 14px;
+  margin-bottom: 6px;
+  background:
+    linear-gradient(180deg, rgba(9, 17, 27, 0.94), rgba(9, 17, 27, 0.78) 82%, rgba(9, 17, 27, 0));
+  backdrop-filter: blur(10px);
+}
+
+.brand-column {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.toolbar-metric,
+.cluster-card,
+.empty-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.toolbar-metric {
+  min-height: 54px;
+}
+
+.toolbar-metric {
+  min-width: 104px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.toolbar-metric span {
+  display: block;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toolbar-metric strong {
+  display: block;
+  margin-top: 5px;
+  color: white;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease,
+    background 180ms ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.danger-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: white;
+  color: var(--ink);
+}
+
+.secondary-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.danger-button {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.danger-button:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.board-shell {
+  padding-top: 2px;
+}
+
+.board-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.board-meta-bottom {
+  margin-top: 14px;
+  padding-top: 4px;
+}
+
+.pagination-summary {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink);
+  border: 0;
+}
+
+.pagination-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.cluster-card,
+.empty-card {
+  background: var(--surface);
+  animation: rise-in 360ms ease both;
+}
+
+.cluster-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  min-height: 336px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.cluster-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.14);
+  box-shadow: 0 24px 66px rgba(15, 23, 42, 0.1);
+}
+
+.cluster-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: start;
+}
+
+.cluster-title {
+  min-width: 0;
+}
+
+.cluster-select {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.cluster-host {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cluster-subline {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cluster-signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.signal-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.signal-pill.alert {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.signal-pill.alert {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--danger);
+}
+
+.tab-list {
+  display: grid;
+  gap: 8px;
+  max-height: 180px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.tab-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.tab-list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.14);
+  background-clip: content-box;
+}
+
+.tab-row {
+  display: grid;
+  grid-template-columns: auto 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.tab-favicon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--accent-strong);
+}
+
+.tab-favicon img {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-content {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tab-title,
+.tab-url {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-title {
+  display: block;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.tab-url {
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.card-selection {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.card-action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.card-action-row .secondary-button,
+.card-action-row .danger-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+
+.card-action-row .secondary-button {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink);
+  border: 0;
+}
+
+.empty-card {
+  padding: 18px;
+}
+
+.empty-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.empty-card span {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .cluster-head,
+  .card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-action-row {
+    width: 100%;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 16px 12px 28px;
+  }
+
+  .topbar,
+  .board-meta,
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 52px;
+  }
+
+  .toolbar > * {
+    min-width: 0;
+  }
+
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>close-tab</title>
+    <link rel="stylesheet" href="./manager.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-column">
+          <h1>CLOSE-TAB</h1>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-metric">
+            <span>Tabs</span>
+            <strong id="tracked-tabs">0</strong>
+          </div>
+          <div class="toolbar-metric">
+            <span>Domains</span>
+            <strong id="tracked-domains">0</strong>
+          </div>
+          <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <main class="board-shell">
+        <div id="clusters" class="cluster-grid"></div>
+        <div class="board-meta board-meta-bottom">
+          <p id="pagination-summary" class="pagination-summary">0 domains</p>
+          <div class="pagination-controls">
+            <button id="prev-page" class="secondary-button pagination-button">Prev</button>
+            <button id="next-page" class="secondary-button pagination-button">Next</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./src/manager.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.playwright-browsers/
+output/
+.boss/
+.DS_Store

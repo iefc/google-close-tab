@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "close-tab",
+  "description": "Cluster Chrome tabs by exact hostname, surface same-site cleanup suggestions, and batch close tabs from a dedicated manager page.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "tabGroups", "storage", "idle"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open close-tab manager",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_page": "manager.html"
+}
