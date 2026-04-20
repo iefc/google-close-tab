@@ -4,3 +4,4 @@ dist/
 output/
 .boss/
 .DS_Store
+docs/
